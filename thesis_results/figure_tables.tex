@@ -1,0 +1,430 @@
+% ============================================================
+%  Tables backing every figure in thesis_results/mech_interp
+%  and thesis_results/rlvr.
+%  Generated from:
+%    - results/reasoning_head_analysis/ablation/systematic_32b{,_top128}/*/stats.json
+%    - results/eval_timeseries/summary.parquet
+%    - results/reasoning_head_analysis/identification_thesis/entropy/*.json
+%    - results/reasoning_head_analysis/entropy_attribution/v2/*.json
+% ============================================================
+
+% ------------------------------------------------------------
+%  thesis_results/mech_interp/method_comparison_correctness_3bench_to128.png
+% ------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\caption[Qwen2.5-32B-Instruct top-$K$ ablation, MATH500]{Qwen2.5-32B-Instruct, MATH500 (n=100): incremental top-$K$ ablation pass@1 (\%) by attribution method. Random control reports mean across seeds and (min,\,max). Baselines: Reasoning 83.25, Retrieval 85.25.}
+\label{tab:methodcmp_math500}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$K$ & Reasoning & Retrieval & Random (mean) & Random (min--max) \\
+\midrule
+16  & 59.75 & 80.25 & 82.67 & 82.00--83.50 \\
+32  & 68.00 & 76.25 & 83.33 & 82.50--84.75 \\
+48  & 64.75 & 74.25 & 83.83 & 83.25--84.25 \\
+64  & 69.75 & 73.75 & 83.92 & 83.25--85.00 \\
+80  & 42.75 & 65.75 & 82.92 & 82.50--83.25 \\
+96  & 43.75 & 57.00 & 69.58 & 40.25--85.25 \\
+112 & 43.00 & 54.75 & 83.75 & 83.25--84.50 \\
+128 & 40.00 & 56.25 & 81.75 & 80.50--83.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption[Qwen2.5-32B-Instruct top-$K$ ablation, AIME24]{Qwen2.5-32B-Instruct, AIME24 (n=30): incremental top-$K$ ablation pass@1 (\%) by attribution method. Baselines: Reasoning 18.33, Retrieval 17.50.}
+\label{tab:methodcmp_aime24}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$K$ & Reasoning & Retrieval & Random (mean) & Random (min--max) \\
+\midrule
+16  & 10.00 & 21.67 & 16.11 & 14.17--18.33 \\
+32  & 10.83 & 13.33 & 14.44 & 12.50--18.33 \\
+48  &  7.50 & 10.83 & 16.94 & 14.17--18.33 \\
+64  & 10.00 &  5.00 & 18.33 & 17.50--20.00 \\
+80  &  6.67 &  5.00 & 17.22 & 16.67--17.50 \\
+96  &  6.67 &  2.50 & 13.33 &  4.17--19.17 \\
+112 &  4.17 &  0.83 & 15.00 & 14.17--15.83 \\
+128 &  4.17 &  1.67 & 14.17 & 12.50--15.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption[Qwen2.5-32B-Instruct top-$K$ ablation, GPQA]{Qwen2.5-32B-Instruct, GPQA (n=100): incremental top-$K$ ablation pass@1 (\%) by attribution method. Baselines: Reasoning 34.25, Retrieval 32.25.}
+\label{tab:methodcmp_gpqa}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$K$ & Reasoning & Retrieval & Random (mean) & Random (min--max) \\
+\midrule
+16  & 36.75 & 32.00 & 32.67 & 31.00--33.50 \\
+32  & 34.50 & 31.75 & 31.75 & 29.00--33.75 \\
+48  & 31.75 & 28.25 & 35.75 & 35.50--36.00 \\
+64  & 30.75 & 30.00 & 31.33 & 30.50--32.50 \\
+80  & 32.25 & 28.75 & 34.58 & 33.25--36.75 \\
+96  & 29.25 & 20.75 & 34.08 & 31.50--35.75 \\
+112 & 30.25 & 19.75 & 31.92 & 28.00--34.00 \\
+128 & 27.75 & 18.25 & 30.42 & 29.50--31.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+%  thesis_results/rlvr/fig_entropy_heads_pi1_vs_dsr-1.png
+% ------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\caption[Per-head entropy attribution, top heads]{Per-head entropy attribution at step 800 (chat\_suffix probe). The two heatmaps are 28$\times$12; this table lists the top-10 entropy-driving (positive) and top-10 entropy-suppressing (negative) heads for each model. Heads are referenced by $L$ayer.$H$ead.}
+\label{tab:entropy_heads_top10}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$\pi_1$} & & \multicolumn{2}{c}{DSR-sub-1.2k} \\
+\cmidrule(lr){2-3} \cmidrule(lr){5-6}
+Rank & Head & Score & & Head & Score \\
+\midrule
+\multicolumn{6}{l}{\textit{Top positive (entropy-driving)}}\\
+1  & L17.H11 & $+0.0165$ & & L19.H06 & $+0.0274$ \\
+2  & L17.H07 & $+0.0165$ & & L17.H10 & $+0.0089$ \\
+3  & L21.H02 & $+0.0085$ & & L20.H07 & $+0.0066$ \\
+4  & L16.H09 & $+0.0048$ & & L16.H06 & $+0.0056$ \\
+5  & L21.H01 & $+0.0036$ & & L15.H07 & $+0.0044$ \\
+6  & L25.H08 & $+0.0034$ & & L18.H10 & $+0.0038$ \\
+7  & L19.H02 & $+0.0028$ & & L15.H03 & $+0.0021$ \\
+8  & L17.H06 & $+0.0025$ & & L11.H08 & $+0.0017$ \\
+9  & L23.H01 & $+0.0023$ & & L15.H08 & $+0.0016$ \\
+10 & L27.H11 & $+0.0018$ & & L15.H05 & $+0.0015$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Top negative (entropy-suppressing)}}\\
+1  & L15.H06 & $-0.0018$ & & L21.H02 & $-0.0411$ \\
+2  & L18.H10 & $-0.0015$ & & L16.H09 & $-0.0346$ \\
+3  & L11.H06 & $-0.0014$ & & L19.H09 & $-0.0299$ \\
+4  & L19.H06 & $-0.0012$ & & L17.H07 & $-0.0226$ \\
+5  & L14.H09 & $-0.0012$ & & L19.H07 & $-0.0086$ \\
+6  & L10.H05 & $-0.0010$ & & L15.H06 & $-0.0084$ \\
+7  & L08.H09 & $-0.0010$ & & L21.H03 & $-0.0068$ \\
+8  & L15.H08 & $-0.0009$ & & L19.H02 & $-0.0064$ \\
+9  & L25.H03 & $-0.0009$ & & L19.H11 & $-0.0059$ \\
+10 & L15.H07 & $-0.0008$ & & L21.H01 & $-0.0051$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+%  thesis_results/rlvr/fig_entropy_probe-1.png
+% ------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\caption[Response-token entropy probe ($\pi_1$, $\pi_{13}$, $\pm$entropy)]{Mean response-token entropy (nats), entropy probe of Section~\ref{sec:rlvr-entropy-setup}, by training step.}
+\label{tab:entropy_probe}
+\begin{tabular}{@{}rcccc|cccc@{}}
+\toprule
+ & \multicolumn{4}{c|}{\textit{Evaluated with CoT suffix}} & \multicolumn{4}{c}{\textit{Evaluated without CoT suffix}} \\
+Step & $\pi_1$ & $\pi_1$ no-ent & $\pi_{13}$ & $\pi_{13}$ no-ent
+     & $\pi_1$ & $\pi_1$ no-ent & $\pi_{13}$ & $\pi_{13}$ no-ent \\
+\midrule
+100 &  0.323 & 0.400 &  0.402 & 0.301 & 0.276 & 0.348 & 0.369 & 0.347 \\
+200 &  0.414 & 0.383 &  0.489 & 0.302 & 0.320 & 0.336 & 0.329 & 0.281 \\
+300 &  0.614 & 0.414 &  0.626 & 0.333 & 0.329 & 0.320 & 0.373 & 0.313 \\
+400 &  9.695 & 0.355 &  2.065 & 0.322 & 0.441 & 0.357 & 0.392 & 0.292 \\
+500 & 11.736 & 0.361 & 11.636 & 0.310 & 0.484 & 0.343 & 0.459 & 0.336 \\
+600 & 11.832 & 0.308 & 11.798 & 0.312 & 0.570 & 0.370 & 0.512 & 0.296 \\
+700 & 11.851 & 0.340 & 11.838 & 0.308 & 0.576 & 0.393 & 0.601 & 0.314 \\
+800 & 11.868 & 0.331 & 11.852 & 0.334 & 0.557 & 0.347 & 0.443 & 0.336 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+%  thesis_results/rlvr/fig_entropy_probe_pi1-1.png
+% ------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\caption[Response-token entropy probe ($\pi_1$ variants)]{Mean response-token entropy (nats) for the $\pi_1$ training-curriculum variants.}
+\label{tab:entropy_probe_pi1}
+\begin{tabular}{@{}rccc|ccc@{}}
+\toprule
+ & \multicolumn{3}{c|}{\textit{Evaluated with CoT suffix}} & \multicolumn{3}{c}{\textit{Evaluated without CoT suffix}} \\
+Step & $\pi_1$ & $\pi_1$ no-ent & $\pi_1$ no-suffix
+     & $\pi_1$ & $\pi_1$ no-ent & $\pi_1$ no-suffix \\
+\midrule
+100 &  0.323 & 0.400 & 0.418 & 0.276 & 0.348 & 0.348 \\
+200 &  0.414 & 0.383 & 0.609 & 0.320 & 0.336 & 0.468 \\
+300 &  0.614 & 0.414 & 0.451 & 0.329 & 0.320 & 0.410 \\
+400 &  9.695 & 0.355 & 0.511 & 0.441 & 0.357 & 0.454 \\
+500 & 11.736 & 0.361 & 0.407 & 0.484 & 0.343 & 0.552 \\
+600 & 11.832 & 0.308 & 0.465 & 0.570 & 0.370 & 0.549 \\
+700 & 11.851 & 0.340 & 0.459 & 0.576 & 0.393 & 0.535 \\
+800 & 11.868 & 0.331 & 0.780 & 0.557 & 0.347 & 0.617 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+%  thesis_results/rlvr/fig_headline_pass1-1.png
+%  thesis_results/rlvr/fig_headline_pass1_math500-1.png  (subset = MATH500 rows)
+% ------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\caption[Headline pass@1 by training step]{Headline pass@1 over training, for the three RLVR runs. Step 0 is the Qwen2.5-Math-1.5B-Instruct base. MATH500 alone is plotted separately in \texttt{fig\_headline\_pass1\_math500}; the same numbers appear in the first block here.}
+\label{tab:headline_pass1}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Variant & Step & $\pi_1$ & $\pi_{13}$ & DSR-sub-1.2k \\
+\midrule
+\multirow{18}{*}{MATH500}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.580 & 0.580 & 0.580 \\
+ &      & 100 & 0.660 & 0.653 & 0.695 \\
+ &      & 200 & 0.663 & 0.607 & 0.709 \\
+ &      & 300 & 0.667 & 0.614 & 0.718 \\
+ &      & 400 & 0.337 & 0.591 & 0.717 \\
+ &      & 500 & 0.268 & 0.160 & 0.719 \\
+ &      & 600 & 0.166 & 0.114 & 0.710 \\
+ &      & 700 & 0.091 & 0.111 & 0.704 \\
+ &      & 800 & 0.095 & 0.111 & 0.700 \\
+\cmidrule(l){2-6}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.268 & 0.268 & 0.268 \\
+ &      & 100 & 0.638 & 0.410 & 0.688 \\
+ &      & 200 & 0.650 & 0.390 & 0.689 \\
+ &      & 300 & 0.665 & 0.486 & 0.709 \\
+ &      & 400 & 0.682 & 0.547 & 0.708 \\
+ &      & 500 & 0.688 & 0.647 & 0.711 \\
+ &      & 600 & 0.686 & 0.634 & 0.653 \\
+ &      & 700 & 0.682 & 0.622 & 0.662 \\
+ &      & 800 & 0.677 & 0.609 & 0.660 \\
+\midrule
+\multirow{18}{*}{AIME24}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.071 & 0.071 & 0.071 \\
+ &      & 100 & 0.108 & 0.088 & 0.158 \\
+ &      & 200 & 0.092 & 0.113 & 0.200 \\
+ &      & 300 & 0.079 & 0.129 & 0.158 \\
+ &      & 400 & 0.025 & 0.067 & 0.142 \\
+ &      & 500 & 0.013 & 0.000 & 0.183 \\
+ &      & 600 & 0.004 & 0.000 & 0.142 \\
+ &      & 700 & 0.000 & 0.000 & 0.138 \\
+ &      & 800 & 0.000 & 0.004 & 0.121 \\
+\cmidrule(l){2-6}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.088 & 0.088 & 0.088 \\
+ &      & 100 & 0.058 & 0.100 & 0.158 \\
+ &      & 200 & 0.088 & 0.088 & 0.188 \\
+ &      & 300 & 0.121 & 0.133 & 0.188 \\
+ &      & 400 & 0.133 & 0.150 & 0.183 \\
+ &      & 500 & 0.113 & 0.117 & 0.171 \\
+ &      & 600 & 0.083 & 0.125 & 0.167 \\
+ &      & 700 & 0.129 & 0.113 & 0.142 \\
+ &      & 800 & 0.113 & 0.104 & 0.129 \\
+\midrule
+\multirow{18}{*}{GPQA Diamond}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.160 & 0.160 & 0.160 \\
+ &      & 100 & 0.157 & 0.184 & 0.136 \\
+ &      & 200 & 0.143 & 0.155 & 0.157 \\
+ &      & 300 & 0.145 & 0.148 & 0.170 \\
+ &      & 400 & 0.056 & 0.102 & 0.153 \\
+ &      & 500 & 0.054 & 0.045 & 0.142 \\
+ &      & 600 & 0.028 & 0.024 & 0.139 \\
+ &      & 700 & 0.033 & 0.025 & 0.156 \\
+ &      & 800 & 0.047 & 0.029 & 0.134 \\
+\cmidrule(l){2-6}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.130 & 0.130 & 0.130 \\
+ &      & 100 & 0.136 & 0.145 & 0.141 \\
+ &      & 200 & 0.155 & 0.154 & 0.165 \\
+ &      & 300 & 0.146 & 0.152 & 0.157 \\
+ &      & 400 & 0.112 & 0.161 & 0.160 \\
+ &      & 500 & 0.086 & 0.111 & 0.155 \\
+ &      & 600 & 0.095 & 0.119 & 0.168 \\
+ &      & 700 & 0.085 & 0.118 & 0.160 \\
+ &      & 800 & 0.076 & 0.112 & 0.162 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+%  thesis_results/rlvr/fig_noent_probe_pass1-1.png
+%  thesis_results/rlvr/fig_noent_probe_pass1_pi1-1.png       (subset: pi1 & pi1 no-ent columns)
+%  thesis_results/rlvr/fig_noent_probe_pass1_pi1_math500-1.png (MATH500 rows of the same subset)
+% ------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\caption[No-entropy probe pass@1 by training step]{Pass@1 by training step for the entropy-bonus ablation probe: $\pi_1$, $\pi_1$ (no entropy bonus), $\pi_{13}$, $\pi_{13}$ (no entropy bonus). \texttt{fig\_noent\_probe\_pass1\_pi1} plots columns $\pi_1$ and $\pi_1$ (no-ent); \texttt{\_pi1\_math500} plots those columns restricted to MATH500.}
+\label{tab:noent_probe}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Dataset & Variant & Step & $\pi_1$ & $\pi_1$ no-ent & $\pi_{13}$ & $\pi_{13}$ no-ent \\
+\midrule
+\multirow{18}{*}{MATH500}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.580 & 0.580 & 0.580 & 0.580 \\
+ &      & 100 & 0.660 & 0.661 & 0.653 & 0.662 \\
+ &      & 200 & 0.663 & 0.663 & 0.607 & 0.652 \\
+ &      & 300 & 0.667 & 0.659 & 0.614 & 0.649 \\
+ &      & 400 & 0.337 & 0.658 & 0.591 & 0.654 \\
+ &      & 500 & 0.268 & 0.655 & 0.160 & 0.656 \\
+ &      & 600 & 0.166 & 0.655 & 0.114 & 0.648 \\
+ &      & 700 & 0.091 & 0.655 & 0.111 & 0.652 \\
+ &      & 800 & 0.095 & 0.662 & 0.111 & 0.652 \\
+\cmidrule(l){2-7}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.268 & 0.268 & 0.268 & 0.268 \\
+ &      & 100 & 0.638 & 0.588 & 0.410 & 0.531 \\
+ &      & 200 & 0.650 & 0.576 & 0.390 & 0.527 \\
+ &      & 300 & 0.665 & 0.582 & 0.486 & 0.549 \\
+ &      & 400 & 0.682 & 0.483 & 0.547 & 0.352 \\
+ &      & 500 & 0.688 & 0.479 & 0.647 & 0.296 \\
+ &      & 600 & 0.686 & 0.559 & 0.634 & 0.294 \\
+ &      & 700 & 0.682 & 0.550 & 0.622 & 0.291 \\
+ &      & 800 & 0.677 & 0.535 & 0.609 & 0.311 \\
+\midrule
+\multirow{18}{*}{AIME24}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.071 & 0.071 & 0.071 & 0.071 \\
+ &      & 100 & 0.108 & 0.083 & 0.088 & 0.146 \\
+ &      & 200 & 0.092 & 0.108 & 0.113 & 0.100 \\
+ &      & 300 & 0.079 & 0.096 & 0.129 & 0.113 \\
+ &      & 400 & 0.025 & 0.113 & 0.067 & 0.071 \\
+ &      & 500 & 0.013 & 0.129 & 0.000 & 0.113 \\
+ &      & 600 & 0.004 & 0.142 & 0.000 & 0.096 \\
+ &      & 700 & 0.000 & 0.138 & 0.000 & 0.113 \\
+ &      & 800 & 0.000 & 0.138 & 0.004 & 0.104 \\
+\cmidrule(l){2-7}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.088 & 0.088 & 0.088 & 0.088 \\
+ &      & 100 & 0.058 & 0.083 & 0.100 & 0.092 \\
+ &      & 200 & 0.088 & 0.113 & 0.088 & 0.096 \\
+ &      & 300 & 0.121 & 0.092 & 0.133 & 0.092 \\
+ &      & 400 & 0.133 & 0.088 & 0.150 & 0.100 \\
+ &      & 500 & 0.113 & 0.083 & 0.117 & 0.071 \\
+ &      & 600 & 0.083 & 0.088 & 0.125 & 0.079 \\
+ &      & 700 & 0.129 & 0.117 & 0.113 & 0.063 \\
+ &      & 800 & 0.113 & 0.079 & 0.104 & 0.071 \\
+\midrule
+\multirow{18}{*}{GPQA Diamond}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.160 & 0.160 & 0.160 & 0.160 \\
+ &      & 100 & 0.157 & 0.174 & 0.184 & 0.163 \\
+ &      & 200 & 0.143 & 0.146 & 0.155 & 0.155 \\
+ &      & 300 & 0.145 & 0.165 & 0.148 & 0.179 \\
+ &      & 400 & 0.056 & 0.163 & 0.102 & 0.158 \\
+ &      & 500 & 0.054 & 0.160 & 0.045 & 0.166 \\
+ &      & 600 & 0.028 & 0.154 & 0.024 & 0.142 \\
+ &      & 700 & 0.033 & 0.169 & 0.025 & 0.148 \\
+ &      & 800 & 0.047 & 0.167 & 0.029 & 0.148 \\
+\cmidrule(l){2-7}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.130 & 0.130 & 0.130 & 0.130 \\
+ &      & 100 & 0.136 & 0.152 & 0.145 & 0.166 \\
+ &      & 200 & 0.155 & 0.144 & 0.154 & 0.163 \\
+ &      & 300 & 0.146 & 0.146 & 0.152 & 0.177 \\
+ &      & 400 & 0.112 & 0.141 & 0.161 & 0.157 \\
+ &      & 500 & 0.086 & 0.147 & 0.111 & 0.154 \\
+ &      & 600 & 0.095 & 0.149 & 0.119 & 0.149 \\
+ &      & 700 & 0.085 & 0.157 & 0.118 & 0.152 \\
+ &      & 800 & 0.076 & 0.153 & 0.112 & 0.156 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+%  thesis_results/rlvr/fig_suffix_probe_pass1-1.png
+%  thesis_results/rlvr/fig_suffix_probe_pass1_math500-1.png   (subset: MATH500 rows)
+% ------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\caption[CoT-suffix probe pass@1 by training step]{Pass@1 by training step for the CoT-suffix curriculum probe: $\pi_1$ vs $\pi_1$ trained without the CoT suffix. \texttt{fig\_suffix\_probe\_pass1\_math500} is the MATH500 block alone.}
+\label{tab:suffix_probe}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dataset & Variant & Step & $\pi_1$ & $\pi_1$ no-suffix \\
+\midrule
+\multirow{18}{*}{MATH500}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.580 & 0.580 \\
+ &      & 100 & 0.660 & 0.543 \\
+ &      & 200 & 0.663 & 0.527 \\
+ &      & 300 & 0.667 & 0.505 \\
+ &      & 400 & 0.337 & 0.518 \\
+ &      & 500 & 0.268 & 0.472 \\
+ &      & 600 & 0.166 & 0.582 \\
+ &      & 700 & 0.091 & 0.652 \\
+ &      & 800 & 0.095 & 0.656 \\
+\cmidrule(l){2-5}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.268 & 0.268 \\
+ &      & 100 & 0.638 & 0.320 \\
+ &      & 200 & 0.650 & 0.303 \\
+ &      & 300 & 0.665 & 0.281 \\
+ &      & 400 & 0.682 & 0.288 \\
+ &      & 500 & 0.688 & 0.229 \\
+ &      & 600 & 0.686 & 0.401 \\
+ &      & 700 & 0.682 & 0.606 \\
+ &      & 800 & 0.677 & 0.648 \\
+\midrule
+\multirow{18}{*}{AIME24}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.071 & 0.071 \\
+ &      & 100 & 0.108 & 0.104 \\
+ &      & 200 & 0.092 & 0.100 \\
+ &      & 300 & 0.079 & 0.092 \\
+ &      & 400 & 0.025 & 0.088 \\
+ &      & 500 & 0.013 & 0.096 \\
+ &      & 600 & 0.004 & 0.108 \\
+ &      & 700 & 0.000 & 0.092 \\
+ &      & 800 & 0.000 & 0.096 \\
+\cmidrule(l){2-5}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.088 & 0.088 \\
+ &      & 100 & 0.058 & 0.083 \\
+ &      & 200 & 0.088 & 0.058 \\
+ &      & 300 & 0.121 & 0.050 \\
+ &      & 400 & 0.133 & 0.046 \\
+ &      & 500 & 0.113 & 0.071 \\
+ &      & 600 & 0.083 & 0.088 \\
+ &      & 700 & 0.129 & 0.104 \\
+ &      & 800 & 0.113 & 0.117 \\
+\midrule
+\multirow{18}{*}{GPQA Diamond}
+ & \multirow{9}{*}{w/ CoT suffix}
+        & 0   & 0.160 & 0.160 \\
+ &      & 100 & 0.157 & 0.182 \\
+ &      & 200 & 0.143 & 0.157 \\
+ &      & 300 & 0.145 & 0.149 \\
+ &      & 400 & 0.056 & 0.164 \\
+ &      & 500 & 0.054 & 0.161 \\
+ &      & 600 & 0.028 & 0.141 \\
+ &      & 700 & 0.033 & 0.145 \\
+ &      & 800 & 0.047 & 0.128 \\
+\cmidrule(l){2-5}
+ & \multirow{9}{*}{w/o CoT suffix}
+        & 0   & 0.130 & 0.130 \\
+ &      & 100 & 0.136 & 0.158 \\
+ &      & 200 & 0.155 & 0.164 \\
+ &      & 300 & 0.146 & 0.149 \\
+ &      & 400 & 0.112 & 0.146 \\
+ &      & 500 & 0.086 & 0.143 \\
+ &      & 600 & 0.095 & 0.151 \\
+ &      & 700 & 0.085 & 0.155 \\
+ &      & 800 & 0.076 & 0.149 \\
+\bottomrule
+\end{tabular}
+\end{table}

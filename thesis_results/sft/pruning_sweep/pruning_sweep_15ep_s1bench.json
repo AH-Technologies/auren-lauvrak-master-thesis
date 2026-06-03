@@ -1,0 +1,228 @@
+{
+  "cells": [
+    {
+      "strategy": "air_eap",
+      "position": "top",
+      "math500": 76.2,
+      "aime24": 30.0,
+      "gpqa": 39.39393939393939,
+      "avg": 48.531313131313134
+    },
+    {
+      "strategy": "air_eap",
+      "position": "middle",
+      "math500": 72.4,
+      "aime24": 36.666666666666664,
+      "gpqa": 31.31313131313131,
+      "avg": 46.793265993266
+    },
+    {
+      "strategy": "air_eap",
+      "position": "bottom",
+      "math500": 74.6,
+      "aime24": 23.333333333333332,
+      "gpqa": 36.36363636363637,
+      "avg": 44.76565656565656
+    },
+    {
+      "strategy": "air_retrieval",
+      "position": "top",
+      "math500": 72.4,
+      "aime24": 30.0,
+      "gpqa": 35.85858585858586,
+      "avg": 46.086195286195284
+    },
+    {
+      "strategy": "air_retrieval",
+      "position": "middle",
+      "math500": 77.4,
+      "aime24": 46.666666666666664,
+      "gpqa": 38.888888888888886,
+      "avg": 54.318518518518516
+    },
+    {
+      "strategy": "air_retrieval",
+      "position": "bottom",
+      "math500": 73.8,
+      "aime24": 33.333333333333336,
+      "gpqa": 39.898989898989896,
+      "avg": 49.01077441077441
+    },
+    {
+      "strategy": "base_logprob_mean",
+      "position": "top",
+      "math500": 78.8,
+      "aime24": 13.333333333333334,
+      "gpqa": 35.85858585858586,
+      "avg": 42.66397306397307
+    },
+    {
+      "strategy": "base_logprob_mean",
+      "position": "middle",
+      "math500": 79.4,
+      "aime24": 26.666666666666668,
+      "gpqa": 36.36363636363637,
+      "avg": 47.47676767676768
+    },
+    {
+      "strategy": "base_logprob_mean",
+      "position": "bottom",
+      "math500": 71.0,
+      "aime24": 23.333333333333332,
+      "gpqa": 35.85858585858586,
+      "avg": 43.3973063973064
+    },
+    {
+      "strategy": "base_loss",
+      "position": "top",
+      "math500": 69.8,
+      "aime24": 26.666666666666668,
+      "gpqa": 35.35353535353536,
+      "avg": 43.940067340067344
+    },
+    {
+      "strategy": "base_loss",
+      "position": "middle",
+      "math500": 73.0,
+      "aime24": 33.333333333333336,
+      "gpqa": 36.86868686868687,
+      "avg": 47.73400673400673
+    },
+    {
+      "strategy": "base_loss",
+      "position": "bottom",
+      "math500": 76.0,
+      "aime24": 30.0,
+      "gpqa": 43.43434343434343,
+      "avg": 49.811447811447806
+    },
+    {
+      "strategy": "ifd",
+      "position": "top",
+      "math500": 76.8,
+      "aime24": 30.0,
+      "gpqa": 29.7979797979798,
+      "avg": 45.53265993265993
+    },
+    {
+      "strategy": "ifd",
+      "position": "middle",
+      "math500": 76.0,
+      "aime24": 30.0,
+      "gpqa": 24.747474747474747,
+      "avg": 43.58249158249158
+    },
+    {
+      "strategy": "ifd",
+      "position": "bottom",
+      "math500": 73.4,
+      "aime24": 30.0,
+      "gpqa": 44.94949494949495,
+      "avg": 49.44983164983165
+    },
+    {
+      "strategy": "response_length",
+      "position": "top",
+      "math500": 71.2,
+      "aime24": 40.0,
+      "gpqa": 29.292929292929294,
+      "avg": 46.83097643097643
+    },
+    {
+      "strategy": "response_length",
+      "position": "middle",
+      "math500": 75.4,
+      "aime24": 33.333333333333336,
+      "gpqa": 23.737373737373737,
+      "avg": 44.15690235690236
+    },
+    {
+      "strategy": "response_length",
+      "position": "bottom",
+      "math500": 79.2,
+      "aime24": 20.0,
+      "gpqa": 40.90909090909091,
+      "avg": 46.70303030303031
+    },
+    {
+      "strategy": "skill_count",
+      "position": "top",
+      "math500": 75.4,
+      "aime24": 26.666666666666668,
+      "gpqa": 20.2020202020202,
+      "avg": 40.75622895622896
+    },
+    {
+      "strategy": "skill_count",
+      "position": "middle",
+      "math500": 73.2,
+      "aime24": 36.666666666666664,
+      "gpqa": 36.36363636363637,
+      "avg": 48.74343434343435
+    },
+    {
+      "strategy": "skill_count",
+      "position": "bottom",
+      "math500": 71.0,
+      "aime24": 30.0,
+      "gpqa": 33.83838383838384,
+      "avg": 44.946127946127945
+    },
+    {
+      "strategy": "skill_coverage",
+      "position": "top",
+      "math500": 75.6,
+      "aime24": 23.333333333333332,
+      "gpqa": 43.43434343434343,
+      "avg": 47.45589225589225
+    },
+    {
+      "strategy": "skill_coverage",
+      "position": "middle",
+      "math500": 74.0,
+      "aime24": 26.666666666666668,
+      "gpqa": 37.37373737373738,
+      "avg": 46.013468013468014
+    },
+    {
+      "strategy": "skill_coverage",
+      "position": "bottom",
+      "math500": 77.0,
+      "aime24": 26.666666666666668,
+      "gpqa": 30.303030303030305,
+      "avg": 44.656565656565654
+    }
+  ],
+  "random_samples": [
+    {
+      "math500": 78.0,
+      "aime24": 26.666666666666668,
+      "gpqa": 35.35353535353536,
+      "avg": 46.67340067340067
+    },
+    {
+      "math500": 77.2,
+      "aime24": 26.666666666666668,
+      "gpqa": 39.39393939393939,
+      "avg": 47.75353535353535
+    },
+    {
+      "math500": 74.6,
+      "aime24": 26.666666666666668,
+      "gpqa": 37.878787878787875,
+      "avg": 46.381818181818176
+    }
+  ],
+  "full_1k_5ep": {
+    "math500": 74.2,
+    "aime24": 43.333333333333336,
+    "gpqa": 43.43434343434343,
+    "avg": 53.65589225589226
+  },
+  "untrained": {
+    "math500": 80.8,
+    "aime24": 16.666666666666668,
+    "gpqa": 30.303030303030305,
+    "avg": 42.58989898989899
+  }
+}
